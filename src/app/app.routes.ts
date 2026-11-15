@@ -55,6 +55,7 @@ import { MantenedorTipoCuentaFinanciera } from './features/mantenedores/mantened
 import { MantenedorCategoriasFinancieras } from './features/finanzas/mantenedor-categorias-financieras/mantenedor-categorias-financieras';
 import { ResumenFinanciero } from './features/finanzas/resumen-financiero/resumen-financiero';
 import { PresentacionPiloto } from './features/piloto/presentacion-piloto/presentacion-piloto';
+import { Prueba } from './components/prueba/prueba';
 
 export const routes: Routes = [
     { path: '', component: Inicio },
@@ -376,5 +377,6 @@ export const routes: Routes = [
         component: MantenedorProcesoAutomatico,
         canActivate: [chainActivateGuards(sesionIniciada, esAdmin)],
     },
+    { path: 'prueba', component: Prueba },
     { path: '**', component: RedirectToHome },
 ];
