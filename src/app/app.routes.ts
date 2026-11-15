@@ -377,6 +377,6 @@ export const routes: Routes = [
         component: MantenedorProcesoAutomatico,
         canActivate: [chainActivateGuards(sesionIniciada, esAdmin)],
     },
-    { path: 'prueba', component: Prueba },
+    { path: 'prueba2', component: Prueba },
     { path: '**', component: RedirectToHome },
 ];
