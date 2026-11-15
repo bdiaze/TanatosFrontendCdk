@@ -1,6 +1,6 @@
 import { inject, Injectable, signal } from '@angular/core';
 import { SwUpdate, VersionReadyEvent } from '@angular/service-worker';
-import { filter, interval, startWith, switchMap } from 'rxjs';
+import { filter, interval, startWith } from 'rxjs';
 
 @Injectable({
     providedIn: 'root',
@@ -25,34 +25,47 @@ export class PwaUpdate {
         interval(this.CHECK_INTERVAL)
             .pipe(startWith(0))
             .subscribe(() => {
-                this.checkForUpdate();
+                void this.checkForUpdate();
             });
 
         document.addEventListener('visibilitychange', () => {
             if (document.visibilityState === 'visible') {
-                this.checkForUpdate();
+                void this.checkForUpdate();
             }
         });
     }
 
+    private updateCheckPromise?: Promise<boolean>;
     private updateCheckInProgress = false;
 
-    private async checkForUpdate(): Promise<void> {
-        if (!this.swUpdate.isEnabled || this.updateCheckInProgress) {
-            return;
+    async checkForUpdate(): Promise<boolean> {
+        if (!this.swUpdate.isEnabled) {
+            return false;
+        }
+
+        if (this.updateAvailable()) {
+            return true;
+        }
+
+        if (this.updateCheckInProgress) {
+            return this.updateCheckPromise!;
         }
 
         this.updateCheckInProgress = true;
 
-        try {
-            console.log('Verificando por nueva versión de PWA...');
-            await this.swUpdate.checkForUpdate();
-            console.log('Verificación de versión de PWA finalizada');
-        } catch (error) {
-            console.error('Error al verificar nueva versión de PWA', error);
-        } finally {
-            this.updateCheckInProgress = false;
-        }
+        this.updateCheckPromise = this.swUpdate
+            .checkForUpdate()
+            .then((available) => available || this.updateAvailable())
+            .catch((error) => {
+                console.error('Error al verificar nueva versión de PWA', error);
+                return this.updateAvailable();
+            })
+            .finally(() => {
+                this.updateCheckInProgress = false;
+                this.updateCheckPromise = undefined;
+            });
+
+        return this.updateCheckPromise;
     }
 
     async activateUpdate(): Promise<void> {
