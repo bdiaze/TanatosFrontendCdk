@@ -165,13 +165,11 @@ export class MantenedorSuscripcion implements OnInit {
                     nombre: 'Plan de Ejemplo',
                     precio: 9990,
                     duracionMeses: 1,
-                    suscripcionUnica: false,
                 },
                 {
                     nombre: 'Plan Anual de Ejemplo',
                     precio: 119880,
                     duracionMeses: 12,
-                    suscripcionUnica: false,
                 },
             ] as SalPlan[];
         }

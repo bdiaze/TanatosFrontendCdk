@@ -12,6 +12,7 @@
                     <th hlmTh class="text-xs md:text-sm">Nombre</th>
                     <th hlmTh class="text-xs md:text-sm">Precio</th>
                     <th hlmTh class="text-xs md:text-sm">Duración</th>
+                    <th hlmTh class="text-xs md:text-sm text-center w-14 md:w-24 px-0 whitespace-normal wrap-break-word">Config. Inicial</th>
                     <th hlmTh class="text-xs md:text-sm text-center w-14 md:w-24 px-0">Vigencia</th>
                     <th hlmTh class="w-10 md:w-16"></th>
                 </tr>
@@ -20,7 +21,7 @@
                 @if (cargando()) {
                     @for (_ of [1, 2, 3]; track $index) {
                         <tr hlmTr>
-                            @for (_ of [1, 2, 3, 4]; track $index) {
+                            @for (_ of [1, 2, 3, 4, 5, 6]; track $index) {
                                 <td hlmTd>
                                     <hlm-skeleton class="h-8 rounded-xl" />
                                 </td>
@@ -45,6 +46,13 @@
                                     Un mes
                                 } @else {
                                     {{ item.duracionMeses }} meses
+                                }
+                            </td>
+                            <td hlmTd class="text-xs md:text-sm text-center">
+                                @if (item.soloConfiguracionInicial) {
+                                    <ng-icon hlm name="lucideBadgeCheck" class="text-green-700" />
+                                } @else {
+                                    <ng-icon hlm name="lucideBadgeX" class="text-destructive" />
                                 }
                             </td>
                             <td hlmTd class="text-xs md:text-sm text-center">

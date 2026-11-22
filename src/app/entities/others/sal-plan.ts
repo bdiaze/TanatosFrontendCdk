@@ -3,5 +3,4 @@ export interface SalPlan {
     nombre: string;
     precio: number;
     duracionMeses: number;
-    suscripcionUnica: boolean;
 }

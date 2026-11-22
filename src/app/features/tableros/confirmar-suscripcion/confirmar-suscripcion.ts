@@ -102,7 +102,6 @@ export class ConfirmarSuscripcion {
                 nombre: 'Plan de Ejemplo',
                 precio: 9990,
                 duracionMeses: 1,
-                suscripcionUnica: false,
             } as SalPlan;
         }
         return this.planSeleccionado();

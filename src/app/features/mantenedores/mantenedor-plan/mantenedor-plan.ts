@@ -83,6 +83,13 @@ export class MantenedorPlan implements OnInit {
             deshabilitado: false,
         },
         {
+            llave: 'soloConfiguracionInicial',
+            nombre: 'Solo Configuración Inicial',
+            tipo: 'boolean',
+            requerido: true,
+            deshabilitado: false,
+        },
+        {
             llave: 'vigencia',
             nombre: 'Vigencia',
             tipo: 'boolean',
@@ -117,6 +124,13 @@ export class MantenedorPlan implements OnInit {
         {
             llave: 'suscripcionUnica',
             nombre: 'Suscripción Única',
+            tipo: 'boolean',
+            requerido: true,
+            deshabilitado: false,
+        },
+        {
+            llave: 'soloConfiguracionInicial',
+            nombre: 'Solo Configuración Inicial',
             tipo: 'boolean',
             requerido: true,
             deshabilitado: false,
@@ -165,6 +179,7 @@ export class MantenedorPlan implements OnInit {
             precio: item.precio,
             duracionMeses: item.duracionMeses,
             suscripcionUnica: item.suscripcionUnica,
+            soloConfiguracionInicial: item.soloConfiguracionInicial,
             vigencia: item.vigencia,
         } as EntPlanCrearEditar);
         this.showModalEliminar.set(true);
@@ -197,6 +212,7 @@ export class MantenedorPlan implements OnInit {
             precio: item.precio,
             duracionMeses: item.duracionMeses,
             suscripcionUnica: item.suscripcionUnica,
+            soloConfiguracionInicial: item.soloConfiguracionInicial,
             vigencia: item.vigencia,
         } as EntPlanCrearEditar);
         this.showModalEditar.set(true);

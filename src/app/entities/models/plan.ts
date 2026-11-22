@@ -4,6 +4,7 @@ export interface Plan {
     precio: number;
     duracionMeses: number;
     suscripcionUnica: boolean;
+    soloConfiguracionInicial: boolean;
     flowPlanId: string | null;
     vigencia: boolean;
 }

@@ -4,5 +4,6 @@ export interface EntPlanCrearEditar {
     precio: number;
     duracionMeses: number;
     suscripcionUnica: boolean;
+    soloConfiguracionInicial: boolean;
     vigencia: boolean;
 }

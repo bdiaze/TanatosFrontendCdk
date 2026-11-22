@@ -12,10 +12,6 @@ import { EntPlanCrearEditar } from '../entities/others/ent-plan-crear-editar';
 export class PlanDao {
     constructor(private readonly http: HttpClient) {}
 
-    obtenerVigentes(): Observable<SalPlan[]> {
-        return this.http.get<SalPlan[]>(environment.tanatosService.apiUrl + '/Plan/Vigentes');
-    }
-
     obtenerDisponibles(): Observable<SalPlan[]> {
         return this.http.get<SalPlan[]>(environment.tanatosService.apiUrl + '/Plan/Disponibles');
     }
