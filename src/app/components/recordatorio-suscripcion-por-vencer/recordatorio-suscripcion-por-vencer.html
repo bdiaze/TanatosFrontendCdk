@@ -1,10 +1,8 @@
 @if (resumenSuscripcionConsultado() && (!tienePlanEmpresa() || diasRestantes() !== null)) {
     <div
         id="recordatorio-suscripcion-gratuita"
-        class="z-10 fixed transition-[left,right] duration-1000 -right-37 top-22 md:top-26 lg:top-30 rounded-l-lg shadow-md p-0 bg-azul text-blanco flex flex-row items-stretch justify-center fade-in min-h-17"
-        [class.-right-56]="!tienePlanEmpresa()"
+        class="z-10 fixed transition-[left,right] duration-1000 right-0 top-22 md:top-26 lg:top-30 rounded-l-lg shadow-md p-0 bg-azul text-blanco flex flex-row items-stretch justify-center fade-in min-h-17 group"
         [class.duration-1500]="!tienePlanEmpresa()"
-        [class.right-0]="expanded()"
         (mouseenter)="expanded.set(true)"
         (mouseleave)="expanded.set(false)"
         (touchstart)="expanded.set(true)"
@@ -26,22 +24,22 @@
             }
         </div>
         <div
-            class="w-37 flex flex-col items-center justify-center transition-opacity duration-800 opacity-0 cursor-pointer"
+            class="w-0 flex flex-col items-center justify-center transition-[opacity,width] duration-800 opacity-0 cursor-pointer overflow-hidden"
             [class.duration-1200]="!tienePlanEmpresa()"
-            [class.w-56]="!tienePlanEmpresa()"
             [class.opacity-100]="expanded()"
+            [class.w-fit]="expanded()"
             [routerLink]="['/mi-plan']"
         >
             @if (tienePlanEmpresa()) {
-                <p hlmP class="text-base text-balance text-center underline underline-offset-2 font-serif!">{{ titulo() }}</p>
+                <p hlmP class="text-base text-balance text-center underline underline-offset-2 font-serif! mx-4! whitespace-nowrap!">{{ titulo() }}</p>
                 <div class="flex flex-row items-center justify-center gap-1 mt-1">
-                    <p hlmP class="text-sm text-center font-semibold">{{ diasRestantes() }}</p>
-                    <p hlmP class="text-xs text-center">dias restantes</p>
+                    <p hlmP class="text-sm text-center font-semibold whitespace-nowrap!">{{ diasRestantes() }}</p>
+                    <p hlmP class="text-xs text-center whitespace-nowrap!">dias restantes</p>
                 </div>
             } @else {
-                <p hlmP class="text-sm text-balance text-center font-serif!">Mejora al Plan Empresa</p>
+                <p hlmP class="text-sm text-balance text-center font-serif! mx-4! whitespace-nowrap!">Mejora al Plan Empresa</p>
                 <div class="flex flex-col items-center justify-center mt-1">
-                    <p hlmP class="text-xs text-balance text-center">¡Y desbloquea funciones exclusivas!</p>
+                    <p hlmP class="text-xs text-balance text-center whitespace-nowrap! mx-4!">¡Y desbloquea funciones exclusivas!</p>
                 </div>
             }
         </div>

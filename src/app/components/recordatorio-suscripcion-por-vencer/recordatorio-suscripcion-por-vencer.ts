@@ -55,10 +55,10 @@ export class RecordatorioSuscripcionPorVencer {
 
     titulo = computed(() => {
         const resumenSuscripcion = this.negocioStore.resumenSuscripcionUsuario();
-        if (resumenSuscripcion && resumenSuscripcion.precioPlanEnCurso === 0) {
-            return 'Mes de Prueba';
+        if (resumenSuscripcion && resumenSuscripcion.nombrePlanEnCurso) {
+            return resumenSuscripcion.nombrePlanEnCurso;
         }
-        return 'Plan Empresa';
+        return '';
     });
 
     expanded = signal<boolean>(false);

@@ -1,3 +1,9 @@
+@layer base {
+    :root {
+        interpolate-size: allow-keywords;
+    }
+}
+
 @theme {
     --animate-attention: attention 1.5s ease-in-out infinite;
 
