@@ -55,6 +55,9 @@ import { MantenedorTipoCuentaFinanciera } from './features/mantenedores/mantened
 import { MantenedorCategoriasFinancieras } from './features/finanzas/mantenedor-categorias-financieras/mantenedor-categorias-financieras';
 import { ResumenFinanciero } from './features/finanzas/resumen-financiero/resumen-financiero';
 import { PresentacionPiloto } from './features/piloto/presentacion-piloto/presentacion-piloto';
+import { ConsultaClientes } from './features/clientes/consulta-clientes/consulta-clientes';
+import { MantenedorTipoInteraccion } from './features/mantenedores/mantenedor-tipo-interaccion/mantenedor-tipo-interaccion';
+import { MantenedorTipoContacto } from './features/mantenedores/mantenedor-tipo-contacto/mantenedor-tipo-contacto';
 
 export const routes: Routes = [
     { path: '', component: Inicio },
@@ -203,6 +206,12 @@ export const routes: Routes = [
         canActivate: [chainActivateGuards(sesionIniciada)],
     },
     {
+        title: 'Mis Clientes',
+        path: 'mis-clientes',
+        component: ConsultaClientes,
+        canActivate: [chainActivateGuards(sesionIniciada)],
+    },
+    {
         title: 'Resumen Financiero',
         path: 'resumen-financiero',
         component: ResumenFinanciero,
@@ -320,6 +329,18 @@ export const routes: Routes = [
         title: 'Tipos de Cuentas Financieras',
         path: 'administracion/mantenedores/tipo-cuenta-financiera',
         component: MantenedorTipoCuentaFinanciera,
+        canActivate: [chainActivateGuards(sesionIniciada, esAdmin)],
+    },
+    {
+        title: 'Tipos de Interacciones',
+        path: 'administracion/mantenedores/tipo-interaccion',
+        component: MantenedorTipoInteraccion,
+        canActivate: [chainActivateGuards(sesionIniciada, esAdmin)],
+    },
+    {
+        title: 'Tipos de Contactos',
+        path: 'administracion/mantenedores/tipo-contacto',
+        component: MantenedorTipoContacto,
         canActivate: [chainActivateGuards(sesionIniciada, esAdmin)],
     },
     {
