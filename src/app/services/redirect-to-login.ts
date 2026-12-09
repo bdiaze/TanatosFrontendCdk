@@ -64,6 +64,8 @@ export class RedirectToLogin {
         'api/documentos.write.self',
         'api/finanzas.read.self',
         'api/finanzas.write.self',
+        'api/clientes.read.self',
+        'api/clientes.write.self',
         'api/templates.read.public',
         'api/sistema.read.public',
     ];
