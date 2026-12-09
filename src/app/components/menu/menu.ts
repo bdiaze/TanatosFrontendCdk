@@ -187,6 +187,7 @@ export class Menu implements OnInit, OnDestroy {
                         titulo: 'Mi Equipo',
                         url: '/mi-equipo',
                     },
+                    /*
                     {
                         id: 'group-negocio-seleccionado-item-mis-clientes',
                         tipo: 'item',
@@ -194,6 +195,7 @@ export class Menu implements OnInit, OnDestroy {
                         titulo: 'Mis Clientes',
                         url: '/mis-clientes',
                     },
+                    */
                     {
                         id: 'group-negocio-seleccionado-item-mis-finanzas',
                         tipo: 'item',
@@ -312,7 +314,7 @@ export class Menu implements OnInit, OnDestroy {
                     {
                         id: 'group-administracion-item-gestion-negocios',
                         tipo: 'item',
-                        titulo: 'Gestión de Negocios',
+                        titulo: 'Negocios',
                         icon: 'lucideStore',
                         items: [
                             {
@@ -332,7 +334,7 @@ export class Menu implements OnInit, OnDestroy {
                     {
                         id: 'group-administracion-item-gestion-obligaciones',
                         tipo: 'item',
-                        titulo: 'Gestión Obligaciones',
+                        titulo: 'Obligaciones',
                         icon: 'lucideCalendarCog',
                         items: [
                             {
@@ -370,7 +372,7 @@ export class Menu implements OnInit, OnDestroy {
                     {
                         id: 'group-administracion-item-gestion-equipos',
                         tipo: 'item',
-                        titulo: 'Gestión de Equipos',
+                        titulo: 'Equipos',
                         icon: 'lucideContactRound',
                         items: [
                             {
@@ -384,7 +386,7 @@ export class Menu implements OnInit, OnDestroy {
                     {
                         id: 'group-administracion-item-gestion-clientes',
                         tipo: 'item',
-                        titulo: 'Gestión de Clientes',
+                        titulo: 'Clientes',
                         icon: 'lucideUsersRound',
                         items: [
                             {
@@ -404,7 +406,7 @@ export class Menu implements OnInit, OnDestroy {
                     {
                         id: 'group-administracion-item-gestion-financiera',
                         tipo: 'item',
-                        titulo: 'Gestión Financiera',
+                        titulo: 'Finanzas',
                         icon: 'lucideWallet',
                         items: [
                             {
@@ -418,7 +420,7 @@ export class Menu implements OnInit, OnDestroy {
                     {
                         id: 'group-administracion-item-gestion-planes',
                         tipo: 'item',
-                        titulo: 'Gestión de Planes',
+                        titulo: 'Planes',
                         icon: 'lucideGem',
                         items: [
                             {
@@ -452,7 +454,7 @@ export class Menu implements OnInit, OnDestroy {
                     {
                         id: 'group-administracion-item-procesos-automaticos',
                         tipo: 'item',
-                        titulo: 'Procesos Automáticos',
+                        titulo: 'Proc. Automáticos',
                         icon: 'lucideBot',
                         items: [
                             {
