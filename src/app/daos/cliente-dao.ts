@@ -18,7 +18,11 @@ export class ClienteDao {
         if (primerId !== null) params = params.set('primerId', primerId);
         if (busqueda !== null) params = params.set('busqueda', busqueda);
 
-        return this.http.get<SalClienteObtenerPorPaginacion>(environment.tanatosService.apiUrl + `/Cliente/${idNegocio}`);
+        return this.http.get<SalClienteObtenerPorPaginacion>(environment.tanatosService.apiUrl + `/Cliente/${idNegocio}`, { params });
+    }
+
+    obtenerPorId(idNegocio: number, idCliente: number): Observable<SalCliente> {
+        return this.http.get<SalCliente>(environment.tanatosService.apiUrl + `/Cliente/${idNegocio}/${idCliente}`);
     }
 
     obtenerVigentesPorCliente(
@@ -31,7 +35,7 @@ export class ClienteDao {
         if (primerId !== null) params = params.set('primerId', primerId);
         if (busqueda !== null) params = params.set('busqueda', busqueda);
 
-        return this.http.get<SalClienteObtenerPorPaginacion>(environment.tanatosService.apiUrl + `/Cliente/${idNegocio}/${idClientePadre}`);
+        return this.http.get<SalClienteObtenerPorPaginacion>(environment.tanatosService.apiUrl + `/Cliente/${idNegocio}/${idClientePadre}/ObtenerSubclientes`);
     }
 
     crear(idNegocio: number, entrada: EntClienteCrear): Observable<SalCliente> {
