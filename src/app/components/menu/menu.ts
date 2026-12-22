@@ -187,7 +187,6 @@ export class Menu implements OnInit, OnDestroy {
                         titulo: 'Mi Equipo',
                         url: '/mi-equipo',
                     },
-                    /*
                     {
                         id: 'group-negocio-seleccionado-item-mis-clientes',
                         tipo: 'item',
@@ -195,7 +194,6 @@ export class Menu implements OnInit, OnDestroy {
                         titulo: 'Mis Clientes',
                         url: '/mis-clientes',
                     },
-                    */
                     {
                         id: 'group-negocio-seleccionado-item-mis-finanzas',
                         tipo: 'item',

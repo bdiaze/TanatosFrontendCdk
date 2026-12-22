@@ -1,1 +1,200 @@
-<p>consulta-clientes works!</p>
+<section class="max-w-screen md:max-w-2xl mx-auto px-4 py-4">
+    <div>
+        <div class="flex flex-row items-start justify-between">
+            <nav hlmBreadcrumb class="mb-4 pl-2">
+                <ol hlmBreadcrumbList>
+                    <li hlmBreadcrumbItem>
+                        <a hlmBreadcrumbLink link="/inicio">Inicio</a>
+                    </li>
+                    <li hlmBreadcrumbSeparator></li>
+                    <li hlmBreadcrumbItem>
+                        <span hlmBreadcrumbPage>Mis Clientes</span>
+                    </li>
+                </ol>
+            </nav>
+            <button hlmBtn variant="link" type="button" class="text-sm z-10 p-0! m-0! -mt-2!" (click)="ayudaClick()">¿Necesitas ayuda?</button>
+        </div>
+        <h4 hlmH4 class="text-center">
+            {{ negocioStore.negocioSeleccionado()?.nombre }}
+        </h4>
+        <div class="flex justify-center-safe items-center gap-3 pt-1 pb-5 fade-in">
+            <ng-icon hlm name="lucideUsersRound" />
+            <h3 hlmH3>Mis Clientes</h3>
+        </div>
+    </div>
+    <div class="w-full pb-2">
+        <div class="w-full flex flex-row items-center justify-between gap-3 md:gap-4">
+            <hlm-input-group>
+                <input hlmInputGroupInput type="text" [formField]="formFiltrarBusqueda.busqueda" />
+                <hlm-input-group-addon>
+                    <ng-icon name="lucideSearch" size="16px" />
+                </hlm-input-group-addon>
+                <hlm-input-group-addon align="inline-end">
+                    <button hlmInputGroupButton size="icon-xs" (click)="filtrarBusqueda.update(current => ({...current, busqueda: ''}))">
+                        <ng-icon name="lucideX" />
+                    </button>
+                </hlm-input-group-addon>
+            </hlm-input-group>
+            <button hlmBtn type="button" class="md:pr-5! h-9! w-9! md:w-fit!" [routerLink]="['/cliente']">
+                <ng-icon name="lucidePlus" size="16px" />
+                <p hlmP class="hidden md:inline">Añadir</p>
+            </button>
+        </div>
+        @if (error()) {
+            <div hlmAlert variant="destructive" class="w-full mt-2">
+                <ng-icon hlm hlmAlertIcon name="lucideTriangleAlert" />
+                <h4 hlmAlertTitle>¡Ocurrió un error!</h4>
+                <p hlmAlertDescription>{{ error() }}</p>
+            </div>
+        }
+        <div hlmTableContainer class="fade-in scrollContainer scrollContainerHorizontal mt-2">
+            <table hlmTable>
+                <tbody hlmTBody>
+                    @if (obteniendoClientes() && !ayudaRunning()) {
+                        @for (_ of [1, 2, 3]; track $index) {
+                            <tr hlmTr>
+                                @for (_ of [1]; track $index) {
+                                    <td hlmTd class="px-1!">
+                                        <div class="flex items-center gap-2">
+                                            <hlm-skeleton class="w-full h-8 rounded-md" />
+                                            <hlm-skeleton class="w-full h-8 rounded-md" />
+                                            <hlm-skeleton class="w-full h-8 rounded-md" />
+                                        </div>
+                                    </td>
+                                }
+                            </tr>
+                        }
+                    } @else {
+                        @for (item of clientes(); track item.id) {
+                            <tr
+                                hlmTr
+                                class="fade-in"
+                                class="cursor-pointer"
+                                [routerLink]="['/cliente', item.id]"
+                                tabindex="0"
+                                (keydown.enter)="router.navigate(['/cliente', item.id])"
+                            >
+                                <td hlmTd>
+                                    <div class="flex flex-col gap-1.5 my-1">
+                                        <div class="flex flex-row items-center gap-2 md:gap-3">
+                                            <div class="flex flex-row items-center gap-1.5 w-2/5">
+                                                <div class="flex items-center justify-center size-5">
+                                                    @if (item.tipoPersona === 1) {
+                                                        <ng-icon
+                                                            hlm
+                                                            name="lucideUserRound"
+                                                            size="18px"
+                                                            class="text-negro/70"
+                                                            hlmTooltip="Persona Natural"
+                                                            position="right"
+                                                            [showDelay]="500"
+                                                        />
+                                                    } @else {
+                                                        <ng-icon
+                                                            hlm
+                                                            name="lucideStore"
+                                                            size="18px"
+                                                            class="text-negro/70"
+                                                            hlmTooltip="Persona Jurídica"
+                                                            position="right"
+                                                            [showDelay]="500"
+                                                        />
+                                                    }
+                                                </div>
+                                                <div class="flex flex-col items-start justify-center min-h-9">
+                                                    @if (item.rut) {
+                                                        <p hlmP class="text-xs">{{ item.rut | rut }}</p>
+                                                    }
+                                                    <p hlmP class="text-sm whitespace-break-spaces">{{ item.nombre }}</p>
+                                                </div>
+                                            </div>
+                                            <div class="flex flex-col w-2/5">
+                                                @for (contacto of item.contactos.filter(c => c.principal); track contacto.id; let last = $last) {
+                                                    <div class="flex flex-row items-center gap-1 my-px">
+                                                        <div class="flex items-center justify-center size-4">
+                                                            @if (contacto.idTipoContacto === 1) {
+                                                                <ng-icon name="lucideMail" size="14px" class="text-negro/80" />
+                                                            } @else if (contacto.idTipoContacto === 2) {
+                                                                <ng-icon name="lucideSmartphone" size="14px" class="text-negro/80" />
+                                                            } @else if (contacto.idTipoContacto === 3) {
+                                                                <ng-icon name="lucideStore" size="14px" class="text-negro/80" />
+                                                            }
+                                                        </div>
+                                                        <p hlmP class="text-xs wrap-anywhere whitespace-normal w-full">
+                                                            @if (contacto.idTipoContacto === 2) {
+                                                                {{ contacto.valor | formatearTelefono }}
+                                                            } @else {
+                                                                {{ contacto.valor }}
+                                                            }
+                                                        </p>
+                                                    </div>
+                                                }
+                                            </div>
+                                            <div class="flex flex-col items-center justify-center gap-0.5 w-1/5">
+                                                @if (mostrarFecha(item.ultimaInteraccion)) {
+                                                    <p hlmP class="text-xs">Último Evento:</p>
+                                                    @if (fechaCritica(item.ultimaInteraccion)) {
+                                                        <span
+                                                            hlmBadge
+                                                            variant="destructive"
+                                                            class="rounded-full!"
+                                                            [hlmTooltip]="formatearFecha(item.ultimaInteraccion)"
+                                                        >
+                                                            {{ haceCuanto(item.ultimaInteraccion) }}
+                                                        </span>
+                                                    } @else {
+                                                        <span hlmBadge class="rounded-full!" [hlmTooltip]="formatearFecha(item.ultimaInteraccion)">
+                                                            {{ haceCuanto(item.ultimaInteraccion) }}
+                                                        </span>
+                                                    }
+                                                }
+                                            </div>
+                                        </div>
+                                        @if (item.observacion) {
+                                            <p hlmP class="text-xs line-clamp-2 text-justify whitespace-normal">
+                                                {{ item.observacion }}
+                                            </p>
+                                        }
+                                    </div>
+                                </td>
+                            </tr>
+                        } @empty {
+                            <tr hlmTr class="fade-in">
+                                <td hlmTd colspan="1" class="text-center py-3">
+                                    @if (filtrarBusqueda().busqueda) {
+                                        Búsqueda por <i>{{ filtrarBusqueda().busqueda }}</i> sin resultados...
+                                    } @else {
+                                        No tienes clientes registrados
+                                    }
+                                </td>
+                            </tr>
+                        }
+                        @if (siguienteId()) {
+                            <tr hlmTr class="fade-in">
+                                <td hlmTd colspan="1" class="text-center h-13.25">
+                                    <div class="flex flex-row items-center justify-center gap-2">
+                                        <button
+                                            hlmBtn
+                                            variant="link"
+                                            (click)="mostrarMasClientes()"
+                                            class="flex flex-row items-center gap-2"
+                                            [disabled]="mostrandoMasClientes()"
+                                        >
+                                            @if (mostrandoMasClientes()) {
+                                                <hlm-spinner />
+                                            }
+                                            Mostrar más clientes...
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    @if (ayudaRunning()) {
+        <div class="w-full py-2"></div>
+    }
+</section>
