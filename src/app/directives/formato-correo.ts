@@ -14,7 +14,7 @@ export class FormatoCorreo implements AfterViewInit {
         if (!input.value) return;
 
         const oldValue = input.value;
-        let formatted = this.formatear(input.value);
+        let formatted = formatearCorreo(input.value);
         if (formatted === oldValue) return;
         input.value = formatted;
     }
@@ -29,7 +29,7 @@ export class FormatoCorreo implements AfterViewInit {
         const oldValue = input.value;
         const oldSelectionStart = input.selectionStart ?? oldValue.length;
 
-        let formatted = this.formatear(input.value);
+        let formatted = formatearCorreo(input.value);
         if (formatted === oldValue) return;
         input.value = formatted;
 
@@ -41,23 +41,23 @@ export class FormatoCorreo implements AfterViewInit {
 
         input.dispatchEvent(new Event('input', { bubbles: true }));
     }
+}
 
-    private formatear(value: string): string {
-        let formatted = value;
+export function formatearCorreo(value: string): string {
+    let formatted = value;
 
-        const atIndex = formatted.indexOf('@');
-        if (atIndex >= 0) {
-            const local = formatted.slice(0, atIndex).replace(/\s+/g, '').toLocaleLowerCase();
-            const domain = formatted
-                .slice(atIndex + 1)
-                .replace(/\s+/g, '')
-                .replace(/@+/g, '')
-                .toLocaleLowerCase();
-            formatted = `${local}@${domain}`;
-        } else {
-            formatted = formatted.replace(/\s+/g, '').toLocaleLowerCase();
-        }
-
-        return formatted;
+    const atIndex = formatted.indexOf('@');
+    if (atIndex >= 0) {
+        const local = formatted.slice(0, atIndex).replace(/\s+/g, '').toLocaleLowerCase();
+        const domain = formatted
+            .slice(atIndex + 1)
+            .replace(/\s+/g, '')
+            .replace(/@+/g, '')
+            .toLocaleLowerCase();
+        formatted = `${local}@${domain}`;
+    } else {
+        formatted = formatted.replace(/\s+/g, '').toLocaleLowerCase();
     }
+
+    return formatted;
 }
