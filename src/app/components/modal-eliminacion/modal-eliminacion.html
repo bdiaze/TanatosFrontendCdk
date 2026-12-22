@@ -19,7 +19,7 @@
                         id="texto-verificacion"
                         hlmInput
                         [placeholder]="textoVerificacion"
-                        class="mt-2"
+                        class="mt-2 placeholder:opacity-40"
                         [value]="textoVerificacionIngresado()"
                         (input)="textoVerificacionIngresado.set($any($event.target).value)"
                     />
