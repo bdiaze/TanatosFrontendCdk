@@ -1,0 +1,131 @@
+<div #overlay class="fixed inset-0 bg-black/70 flex justify-center items-center z-50 p-4">
+    <div hlmCard class="w-full md:w-sm max-h-full overflow-y-auto overscroll-contain scrollContainer [&::-webkit-scrollbar-track]:my-4">
+        <div hlmCardContent class="faster-fade-in">
+            <fieldset hlmFieldSet class="gap-2">
+                <div class="flex flex-row items-center gap-2">
+                    <ng-icon hlm name="lucideTimeline" size="sm" />
+                    <h4 hlmH4>{{ titulo() }}</h4>
+                </div>
+                <div id="fecha_evento" hlmInputGroup>
+                    <div hlmInputGroupAddon align="block-start">
+                        <label for="fecha" hlmLabel class="text-xs opacity-80 font-semibold whitespace-nowrap">¿Cuándo fue?</label>
+                    </div>
+                    <div class="flex flex-row items-center w-full gap-2 px-2 pb-2">
+                        <hlm-date-picker class="text-sm w-full flex-1" [formField]="formInteraccion.fechaInteraccion">
+                            <hlm-date-picker-trigger
+                                class="[&_button]:w-full! [&_button]:rounded-md! [&_button]:text-negro/90! [&_button]:bg-transparent! [&_button]:border-input! [&_button]:border! [&_button]:h-9! [&_button]:font-normal! [&_ng-icon]:text-[16px] [&_ng-icon]:-mr-1 [&_ng-icon]:opacity-80"
+                            >
+                            </hlm-date-picker-trigger>
+                        </hlm-date-picker>
+                        <div class="w-full relative flex-1">
+                            <input
+                                hlmInput
+                                type="time"
+                                step="60"
+                                [formField]="formInteraccion.horaInteraccion"
+                                class="text-sm bg-background [&::-webkit-calendar-picker-indicator]:opacity-0 pr-1.25"
+                            />
+                            <div class="absolute top-1.5 bottom-1.5 right-1.5 rounded-md px-1.75 bg-blanco flex items-center pointer-events-none">
+                                <ng-icon hlm name="lucideChevronDown" size="sm" class="opacity-80 pointer-events-none" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div hlmFieldGroup>
+                    <div hlmField>
+                        <div id="medio_evento" hlmInputGroup>
+                            <div hlmInputGroupAddon align="block-start">
+                                <label for="tipo_interaccion" hlmLabel class="text-xs opacity-80 font-semibold whitespace-nowrap">¿Cómo fue?</label>
+                            </div>
+                            <div class="flex flex-row items-center w-full gap-2 px-2 pb-2">
+                                @if (consultandoTiposInteracciones()) {
+                                    <hlm-skeleton class="h-9 rounded-sm w-full" />
+                                } @else {
+                                    <hlm-select [itemToString]="tipoInteraccionToString" [formField]="formInteraccion.idTipoInteraccion" class="w-full fade-in">
+                                        <hlm-select-trigger class="w-full!">
+                                            <hlm-select-value />
+                                        </hlm-select-trigger>
+                                        <hlm-select-content *hlmSelectPortal>
+                                            <hlm-select-group>
+                                                @for (item of tiposInteracciones(); track item.id) {
+                                                    <hlm-select-item [value]="item.id">{{ item.nombre }}</hlm-select-item>
+                                                }
+                                            </hlm-select-group>
+                                        </hlm-select-content>
+                                    </hlm-select>
+                                }
+                            </div>
+                            @if (consultandoContactos()) {
+                                <div class="flexitems-center w-full px-2 pb-2 fade-in">
+                                    <hlm-skeleton class="h-9 rounded-sm w-full" />
+                                </div>
+                            } @else if (contactosMostrar().length > 0) {
+                                <div class="flex flex-row items-center w-full gap-2 px-2 pb-2 fade-in">
+                                    <hlm-select [itemToString]="contactoToString" [formField]="formInteraccion.idContactoRelacionado" class="w-full">
+                                        <hlm-select-trigger class="w-full!">
+                                            <hlm-select-value />
+                                        </hlm-select-trigger>
+                                        <hlm-select-content *hlmSelectPortal>
+                                            <hlm-select-group>
+                                                <hlm-select-item [value]="0">Sin especificar</hlm-select-item>
+                                                @for (item of contactosMostrar(); track item.id) {
+                                                    <hlm-select-item [value]="item.id">
+                                                        @if (item.idTipoContacto === 2) {
+                                                            {{ item.valor | formatearTelefono }}
+                                                        } @else {
+                                                            {{ item.valor }}
+                                                        }
+                                                    </hlm-select-item>
+                                                }
+                                            </hlm-select-group>
+                                        </hlm-select-content>
+                                    </hlm-select>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+                <div hlmFieldGroup>
+                    <div hlmField>
+                        <div id="descripcion_movimiento_modal" hlmInputGroup class="fade-in">
+                            <div hlmInputGroupAddon align="block-start">
+                                <label for="detalle" hlmLabel class="text-xs opacity-80 font-semibold whitespace-nowrap">¿En qué consistió?</label>
+                            </div>
+                            <textarea
+                                hlmInputGroupTextarea
+                                class="transition-all duration-500 ease-out text-sm"
+                                id="detalle"
+                                [formField]="formInteraccion.detalle"
+                            ></textarea>
+                        </div>
+                    </div>
+                </div>
+                <hlm-field-error
+                    class="transition-[opacity,max-height] duration-500 ease-out text-xs ml-auto text-balance text-right"
+                    [ngClass]="{
+                        'opacity-100 max-h-10': errorFormulario(),
+                        'opacity-0 max-h-0 -mb-1': !errorFormulario(),
+                    }"
+                >
+                    {{ errorFormulario() }}
+                </hlm-field-error>
+                <div class="w-full flex items-center justify-between md:justify-end gap-3">
+                    <button hlmBtn (click)="ejecutarCerrado()" class="btnOutlineAzul flex-1" [disabled]="deshabilitarBoton()">Cancelar</button>
+                    <button hlmBtn id="guardar_interaccion" class="btnAzul flex-1" (click)="clickConfirmar()" [disabled]="deshabilitarBoton()">
+                        @if (confirmando()) {
+                            <hlm-spinner />
+                        }
+                        Guardar
+                    </button>
+                </div>
+                @if (error()) {
+                    <div hlmAlert variant="destructive" class="mt-1">
+                        <ng-icon hlm hlmAlertIcon name="lucideTriangleAlert" />
+                        <h4 hlmAlertTitle>¡Ocurrió un error!</h4>
+                        <p hlmAlertDescription class="whitespace-break-spaces">{{ error() }}</p>
+                    </div>
+                }
+            </fieldset>
+        </div>
+    </div>
+</div>
