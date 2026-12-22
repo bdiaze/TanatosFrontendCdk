@@ -1,0 +1,560 @@
+<section class="max-w-screen md:max-w-2xl mx-auto px-4 py-4">
+    <div>
+        <div class="flex flex-row items-start justify-between">
+            <nav hlmBreadcrumb class="mb-4 pl-2">
+                <ol hlmBreadcrumbList class="flex md:hidden">
+                    <li hlmBreadcrumbItem>
+                        <button [hlmDropdownMenuTrigger]="breadcrumbDropdown">
+                            <hlm-breadcrumb-ellipsis />
+                            <span class="sr-only">Mostrar/Ocultar Menú</span>
+                        </button>
+                        <ng-template #breadcrumbDropdown>
+                            <hlm-dropdown-menu>
+                                <a hlmDropdownMenuItem routerLink="/inicio">
+                                    <span class="font-serif">Inicio</span>
+                                </a>
+                                <a hlmDropdownMenuItem routerLink="/mis-clientes">
+                                    <span class="font-serif">Mis Clientes</span>
+                                </a>
+                            </hlm-dropdown-menu>
+                        </ng-template>
+                    </li>
+                    <li hlmBreadcrumbSeparator></li>
+                    <li hlmBreadcrumbItem>
+                        <span hlmBreadcrumbPage>{{ titulo() }}</span>
+                    </li>
+                </ol>
+                <ol hlmBreadcrumbList class="hidden md:flex">
+                    <li hlmBreadcrumbItem>
+                        <a hlmBreadcrumbLink link="/inicio">Inicio</a>
+                    </li>
+                    <li hlmBreadcrumbSeparator></li>
+                    <li hlmBreadcrumbItem>
+                        <a hlmBreadcrumbLink link="/mis-clientes">Mis Clientes</a>
+                    </li>
+                    <li hlmBreadcrumbSeparator></li>
+                    <li hlmBreadcrumbItem>
+                        <span hlmBreadcrumbPage>
+                            @if (consultandoCliente()) {
+                                <hlm-skeleton class="w-32 h-5 rounded-sm" />
+                            } @else {
+                                {{ titulo() }}
+                            }
+                        </span>
+                    </li>
+                </ol>
+            </nav>
+            <button hlmBtn variant="link" type="button" class="text-sm z-10 p-0! m-0! -mt-2!" (click)="ayudaClick()">¿Necesitas ayuda?</button>
+        </div>
+        <h4 hlmH4 class="text-center">
+            {{ negocioStore.negocioSeleccionado()?.nombre }}
+        </h4>
+        <div class="flex justify-center-safe items-center gap-3 pt-1 pb-5 fade-in">
+            <ng-icon hlm name="lucideUsersRound" />
+            @if (consultandoCliente()) {
+                <hlm-skeleton class="w-42 h-8 rounded-lg ml-1" />
+            } @else {
+                <h3 hlmH3 class="fade-in">{{ titulo() }}</h3>
+            }
+        </div>
+    </div>
+    <div class="flex flex-col gap-2">
+        @if (consultandoCliente()) {
+            <div class="flex flex-col md:flex-row items-stretch gap-2 fade-in">
+                <hlm-skeleton class="w-full h-16.75 rounded-md" />
+                <hlm-skeleton class="w-full md:w-60 h-16.75 rounded-md" />
+            </div>
+            <div class="flex flex-col md:flex-row items-start gap-2 fade-in">
+                <hlm-skeleton class="w-full h-22.5 rounded-md" />
+                <hlm-skeleton class="w-full md:w-60 h-22.5 rounded-md" />
+            </div>
+            <div class="flex justify-end fade-in">
+                <hlm-skeleton class="w-30 h-10 rounded-full" />
+            </div>
+        } @else {
+            <div class="flex flex-col md:flex-row items-stretch gap-2 fade-in">
+                <hlm-input-group>
+                    <input hlmInputGroupInput id="nombre" [formField]="formCliente.nombre" />
+                    <hlm-input-group-addon align="block-start">
+                        <label for="nombre" hlmLabel class="text-xs opacity-80 font-semibold whitespace-nowrap flex gap-0.5">
+                            {{ formCliente.tipoPersona().value() === 1 ? 'Nombre' : 'Razón Social' }}
+                            @if (formCliente.nombre().required()) {
+                                <ng-icon hlm name="lucideAsterisk" class="text-destructive" size="10px" />
+                            }
+                        </label>
+                        @if (formCliente.nombre().touched() && formCliente.nombre().invalid() && formCliente.nombre().errors().length > 0) {
+                            <hlm-field-error class="text-xs ml-auto fade-in">
+                                {{ formCliente.nombre().errors()[0].message }}
+                            </hlm-field-error>
+                        }
+                    </hlm-input-group-addon>
+                </hlm-input-group>
+                <hlm-input-group class="w-full md:w-60">
+                    <input [formatoRut]="true" hlmInputGroupInput id="rut" [formField]="formCliente.rut" />
+                    <hlm-input-group-addon align="block-start">
+                        <label for="rut" hlmLabel class="text-xs opacity-80 font-semibold whitespace-nowrap flex gap-0.5">
+                            {{ formCliente.tipoPersona().value() === 1 ? 'RUN' : 'RUT' }}
+                            @if (formCliente.rut().required()) {
+                                <ng-icon hlm name="lucideAsterisk" class="text-destructive" size="10px" />
+                            }
+                        </label>
+                        @if (formCliente.rut().touched() && formCliente.rut().invalid() && formCliente.rut().errors().length > 0) {
+                            <hlm-field-error class="text-xs ml-auto fade-in">
+                                {{ formCliente.rut().errors()[0].message }}
+                            </hlm-field-error>
+                        }
+                    </hlm-input-group-addon>
+                </hlm-input-group>
+            </div>
+            <div class="flex flex-col md:flex-row items-start gap-2 fade-in">
+                <hlm-input-group>
+                    <textarea hlmInputGroupTextarea id="observacion" [formField]="formCliente.observacion" class="field-sizing-content min-h-14.5"></textarea>
+                    <hlm-input-group-addon align="block-start">
+                        <label for="observacion" hlmLabel class="text-xs opacity-80 font-semibold whitespace-nowrap flex gap-0.5">
+                            Observación
+                            @if (formCliente.observacion().required()) {
+                                <ng-icon hlm name="lucideAsterisk" class="text-destructive" size="10px" />
+                            }
+                        </label>
+                        @if (formCliente.observacion().touched() && formCliente.observacion().invalid() && formCliente.observacion().errors().length > 0) {
+                            <hlm-field-error class="text-xs ml-auto fade-in">
+                                {{ formCliente.observacion().errors()[0].message }}
+                            </hlm-field-error>
+                        }
+                    </hlm-input-group-addon>
+                </hlm-input-group>
+                <div class="flex flex-row gap-2 w-full md:w-fit">
+                    <hlm-radio-group
+                        class="w-full md:w-46 grid grid-cols-2 gap-0"
+                        [value]="formCliente.tipoPersona().value()"
+                        (valueChange)="formCliente.tipoPersona().value.set($event)"
+                    >
+                        <label
+                            hlmLabel
+                            class="relative border-border flex flex-col gap-2 items-center justify-center rounded-l-md border px-4 py-4 hover:bg-accent/10 cursor-pointer transition-colors [&:has([data-checked=true])]:border-primary [&:has([data-checked=true])_ng-icon]:text-primary [&:has([data-checked=true])_span]:text-primary"
+                        >
+                            <hlm-radio [value]="1" class="flex flex-col">
+                                <ng-icon name="lucideUserRound" class="text-negro/80" />
+                            </hlm-radio>
+                            <span class="text-xs text-center font-medium">Persona<br />Natural</span>
+                        </label>
+                        <label
+                            hlmLabel
+                            class="relative border-border flex flex-col gap-2 items-center justify-center rounded-r-md border px-4 py-4 hover:bg-accent/10 cursor-pointer transition-colors [&:has([data-checked=true])]:border-primary [&:has([data-checked=true])_ng-icon]:text-primary [&:has([data-checked=true])_span]:text-primary"
+                        >
+                            <hlm-radio [value]="2" class="flex flex-col">
+                                <ng-icon name="lucideStore" class="text-negro/80" />
+                            </hlm-radio>
+                            <span class="text-xs text-center font-medium">Persona<br />Jurídica</span>
+                        </label>
+                    </hlm-radio-group>
+                    <button hlmBtn type="button" class="flex flex-col h-22.5! rounded-sm! px-3!" (click)="guardarCliente()" [disabled]="procesandoAccion()">
+                        @if (guardandoCliente()) {
+                            <hlm-spinner class="text-lg" />
+                        } @else {
+                            <ng-icon name="lucideSave" size="18px" />
+                        }
+                        Guardar
+                    </button>
+                </div>
+            </div>
+            <p
+                hlmP
+                class="text-xs text-azul text-right transition-all duration-1000 -mb-1"
+                [ngClass]="{
+                    'opacity-0 max-h-0 -mt-1!': !cambiosClienteGuardados(),
+                    'opacity-100 max-h-6': cambiosClienteGuardados(),
+                }"
+            >
+                ¡Cambios guardados exitosamente!
+            </p>
+            @if (error()) {
+                <div hlmAlert variant="destructive" class="w-full -mb-1">
+                    <ng-icon hlm hlmAlertIcon name="lucideTriangleAlert" />
+                    <h4 hlmAlertTitle>¡Ocurrió un error!</h4>
+                    <p hlmAlertDescription>{{ error() }}</p>
+                </div>
+            }
+        }
+        <hlm-separator class="my-1" />
+        @if (cliente() && contactos()) {
+            <div class="flex flex-row items-center gap-2">
+                <ng-icon hlm name="lucideMail" size="sm" class="ml-1" />
+                <h4 hlmH4 class="text-base">Información de Contacto</h4>
+            </div>
+            <div class="flex flex-wrap items-center justify-start gap-2 my-1">
+                @for (contacto of contactos(); track contacto.id) {
+                    <div class="w-full md:w-fit flex flex-row items-stretch fade-in">
+                        @if (contacto.principal) {
+                            <div class="border-y border-l bg-primary border-primary flex items-center justify-center w-8">
+                                <p hlmP class="antialiased text-xs text-blanco -rotate-90">Preferido</p>
+                            </div>
+                        }
+                        <div
+                            class="w-full relative flex flex-row items-center border px-4 pt-3 pb-2.5 transition-colors"
+                            [class.border-primary]="contacto.principal"
+                            [class.pl-3]="contacto.principal"
+                        >
+                            <div class="flex flex-col gap-1">
+                                <p hlmP class="text-xs flex flex-row items-center gap-1 mr-8!">
+                                    @if (contacto.idTipoContacto === 1) {
+                                        <ng-icon hlm name="lucideMail" size="14px" class="text-negro/80" />
+                                    } @else if (contacto.idTipoContacto === 2) {
+                                        <ng-icon hlm name="lucideSmartphone" size="14px" class="text-negro/80" />
+                                    } @else if (contacto.idTipoContacto === 3) {
+                                        <ng-icon hlm name="lucideStore" size="14px" class="text-negro/80" />
+                                    }
+                                    {{ contacto.nombreTipoContacto }}
+                                </p>
+                                @if (contacto.idTipoContacto === 1 || contacto.idTipoContacto === 2 || contacto.idTipoContacto === 3) {
+                                    <button hlmBtn size="sm" variant="link" [hlmDropdownMenuTrigger]="menu" class="px-0! h-fit!">
+                                        @if (contacto.idTipoContacto === 2) {
+                                            {{ contacto.valor | formatearTelefono }}
+                                        } @else {
+                                            {{ contacto.valor }}
+                                        }
+                                    </button>
+                                    <ng-template #menu>
+                                        <hlm-dropdown-menu class="w-48!">
+                                            <hlm-dropdown-menu-group>
+                                                <hlm-dropdown-menu-label>Acciones</hlm-dropdown-menu-label>
+                                                <hlm-dropdown-menu-separator />
+                                                <a
+                                                    hlmDropdownMenuItem
+                                                    [href]="
+                                                        contacto.idTipoContacto === 1
+                                                            ? `mailto:${contacto.valor}`
+                                                            : contacto.idTipoContacto === 2
+                                                              ? `https://wa.me/${contacto.valor.replaceAll('+', '')}`
+                                                              : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(contacto.valor)}`
+                                                    "
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                >
+                                                    @if (contacto.idTipoContacto === 1) {
+                                                        <ng-icon name="lucideMailSend" />
+                                                    } @else if (contacto.idTipoContacto === 2) {
+                                                        <ng-icon name="lucideSmartphone" />
+                                                    } @else {
+                                                        <ng-icon name="lucideMapPin" />
+                                                    }
+                                                    {{
+                                                        contacto.idTipoContacto === 1
+                                                            ? 'Enviar correo'
+                                                            : contacto.idTipoContacto === 2
+                                                              ? 'Enviar WhatsApp'
+                                                              : 'Ver en Google Maps'
+                                                    }}
+                                                </a>
+                                                <button hlmDropdownMenuItem (click)="copiarPortapapeles(contacto.valor)">
+                                                    <ng-icon name="lucideClipboardCopy" />
+                                                    Copiar información
+                                                </button>
+                                            </hlm-dropdown-menu-group>
+                                        </hlm-dropdown-menu>
+                                    </ng-template>
+                                } @else {
+                                    <button
+                                        hlmBtn
+                                        variant="link"
+                                        class="text-sm p-0! h-fit! justify-start!"
+                                        (click)="copiarPortapapeles(contacto.valor)"
+                                        hlmTooltip="Copiar información de contacto"
+                                        position="bottom"
+                                        [showDelay]="500"
+                                    >
+                                        {{ contacto.valor }}
+                                    </button>
+                                }
+                            </div>
+                            <button
+                                hlmBtn
+                                size="sm"
+                                variant="outline"
+                                class="absolute top-0 right-0 size-7! border-b! border-l! border-t-0! border-r-0! rounded-none! p-0!"
+                                [ngClass]="{
+                                    'border-primary text-primary hover:text-primary/80! active:text-primary': contacto.principal,
+                                }"
+                                [hlmDropdownMenuTrigger]="menu"
+                                [disabled]="procesandoAccion()"
+                            >
+                                @if ((eliminandoContacto() || cambiandoPrincipalContacto()) && contactoSeleccionado()?.id === contacto.id) {
+                                    <hlm-spinner class="text-xs" />
+                                } @else {
+                                    <ng-icon hlm size="14px" name="lucideEllipsis" />
+                                }
+                            </button>
+                            <ng-template #menu>
+                                <hlm-dropdown-menu class="w-52!">
+                                    <hlm-dropdown-menu-group>
+                                        <hlm-dropdown-menu-label>Acciones</hlm-dropdown-menu-label>
+                                        <hlm-dropdown-menu-separator />
+                                        <button hlmDropdownMenuItem class="hover:bg-gris! focus:bg-gris!" (click)="cambiarPrincipalContacto(contacto)">
+                                            <ng-icon name="lucideStar" />
+                                            @if (contacto.principal) {
+                                                Quitar de preferidos
+                                            } @else {
+                                                Marcar como preferido
+                                            }
+                                        </button>
+                                        <button hlmDropdownMenuItem variant="destructive" (click)="openModalEliminarContacto(contacto)">
+                                            <ng-icon name="lucideTrash" />
+                                            Eliminar
+                                        </button>
+                                    </hlm-dropdown-menu-group>
+                                </hlm-dropdown-menu>
+                            </ng-template>
+                        </div>
+                    </div>
+                } @empty {
+                    <p hlmP class="opacity-80 text-sm mt-1 mb-1 md:mb-2 text-balance text-center w-full">Sin información de contacto registrada...</p>
+                }
+            </div>
+            <div class="border px-2 py-2 rounded-md flex flex-col items-start gap-1.5">
+                <div class="flex flex-row justify-between w-full">
+                    <p hlmP class="text-xs mx-1 text-balance">Agregar Información de Contacto:</p>
+                    @if (
+                        formContacto.idTipoContacto().touched() && formContacto.idTipoContacto().invalid() && formContacto.idTipoContacto().errors().length > 0
+                    ) {
+                        <p class="text-xs ml-auto fade-in text-destructive text-right text-balance">
+                            {{ formContacto.idTipoContacto().errors()[0].message }}
+                        </p>
+                    } @else if (formContacto.valor().touched() && formContacto.valor().invalid() && formContacto.valor().errors().length > 0) {
+                        <p class="text-xs ml-auto fade-in text-destructive text-right text-balance">
+                            {{ formContacto.valor().errors()[0].message }}
+                        </p>
+                    }
+                </div>
+                <div class="flex flex-col md:flex-row items-center gap-2 w-full">
+                    <div class="w-full md:w-60!">
+                        <hlm-select [itemToString]="tipoContactoToString" [formField]="formContacto.idTipoContacto">
+                            <hlm-select-trigger class="w-full!">
+                                <hlm-select-value />
+                            </hlm-select-trigger>
+                            <hlm-select-content *hlmSelectPortal>
+                                <hlm-select-group>
+                                    @for (item of tiposContactos(); track item.id) {
+                                        <hlm-select-item [value]="item.id">{{ item.nombre }}</hlm-select-item>
+                                    }
+                                </hlm-select-group>
+                            </hlm-select-content>
+                        </hlm-select>
+                    </div>
+                    <div class="flex flex-row items-center gap-2 w-full">
+                        <input
+                            hlmInput
+                            id="valor_contacto"
+                            [formatoCorreo]="formContacto.idTipoContacto().value() === 1"
+                            [formatoTelefono]="formContacto.idTipoContacto().value() === 2"
+                            [formField]="formContacto.valor"
+                            [placeholder]="
+                                formContacto.idTipoContacto().value() === 1
+                                    ? 'ejemplo@ejemplo.cl'
+                                    : formContacto.idTipoContacto().value() === 2
+                                      ? '+56 9 9999 9999'
+                                      : formContacto.idTipoContacto().value() === 3
+                                        ? 'Av. Ejemplo 999, Providencia'
+                                        : ''
+                            "
+                        />
+                        <button hlmBtn type="button" size="icon" (click)="guardarContacto()" [disabled]="procesandoAccion()">
+                            @if (guardandoContacto()) {
+                                <hlm-spinner />
+                            } @else {
+                                <ng-icon name="lucidePlus" size="16px" />
+                            }
+                        </button>
+                    </div>
+                </div>
+            </div>
+            @if (errorContacto()) {
+                <div hlmAlert variant="destructive" class="w-full -mb-1">
+                    <ng-icon hlm hlmAlertIcon name="lucideTriangleAlert" />
+                    <h4 hlmAlertTitle>¡Ocurrió un error!</h4>
+                    <p hlmAlertDescription>{{ errorContacto() }}</p>
+                </div>
+            }
+        }
+
+        @if (cliente() && interacciones()) {
+            <hlm-separator class="my-1" />
+            <div class="flex flex-row items-center gap-2">
+                <ng-icon hlm name="lucideTimeline" size="sm" class="ml-1" />
+                <h4 hlmH4 class="text-base">Historial de Eventos</h4>
+                <button hlmBtn variant="secondary" (click)="openModalCrearInteraccion()" class="ml-auto pr-6!">
+                    <ng-icon hlm name="lucidePlus" size="sm" />
+                    Nuevo
+                </button>
+            </div>
+            <div
+                class="flex flex-col gap-1.5 max-h-[40dvh] pr-1 -mr-1 scrollContainer overflow-y-auto [&::-webkit-scrollbar-track]:my-1 [&::-webkit-scrollbar-thumb]:rounded-full!"
+            >
+                @for (item of interacciones(); track item.id) {
+                    <div class="flex flex-col gap-1 border border-primary">
+                        <div class="relative flex flex-row items-center justify-center py-2 px-3 bg-primary text-blanco">
+                            <div class="flex flex-col items-center justify-center">
+                                <p hlmP class="text-sm" [hlmTooltip]="formatoFecha(item.fechaInteraccion)">{{ haceCuanto(item.fechaInteraccion) }}</p>
+                            </div>
+                            <button
+                                hlmBtn
+                                size="sm"
+                                variant="outline"
+                                class="absolute right-3 p-0! border-none! hover:text-blanco/80! active:text-blanco! h-fit!"
+                                [hlmDropdownMenuTrigger]="menuInteraccion"
+                                [disabled]="procesandoAccion()"
+                            >
+                                @if (eliminandoInteraccion() && interaccionSeleccionado()?.id === item.id) {
+                                    <hlm-spinner class="text-xs" />
+                                } @else {
+                                    <ng-icon hlm size="14px" name="lucideEllipsis" />
+                                }
+                            </button>
+                            <ng-template #menuInteraccion>
+                                <hlm-dropdown-menu>
+                                    <hlm-dropdown-menu-group>
+                                        <hlm-dropdown-menu-label>Acciones</hlm-dropdown-menu-label>
+                                        <hlm-dropdown-menu-separator />
+                                        <button hlmDropdownMenuItem (click)="openModalEditarInteraccion(item)">
+                                            <ng-icon name="lucideSquarePen" />
+                                            Modificar
+                                        </button>
+                                        <button hlmDropdownMenuItem variant="destructive" (click)="openModalEliminarInteraccion(item)">
+                                            <ng-icon name="lucideTrash" />
+                                            Eliminar
+                                        </button>
+                                    </hlm-dropdown-menu-group>
+                                </hlm-dropdown-menu>
+                            </ng-template>
+                        </div>
+                        <div class="pt-1 pb-2 px-3 flex flex-col gap-1">
+                            <div class="flex flex-row items-center justify-start gap-1">
+                                <p hlmP class="text-xs">
+                                    @if (item.valorContactoRelacionado) {
+                                        {{ item.nombreTipoInteraccion }}:
+                                    } @else {
+                                        {{ item.nombreTipoInteraccion }}
+                                    }
+                                </p>
+                                @if (item.valorContactoRelacionado) {
+                                    <p hlmP class="text-xs">
+                                        @if (item.idTipoContactoContactoRelacionado === 2) {
+                                            {{ item.valorContactoRelacionado | formatearTelefono }}
+                                        } @else {
+                                            {{ item.valorContactoRelacionado }}
+                                        }
+                                    </p>
+                                }
+                            </div>
+                            <p hlmP class="text-sm">{{ item.detalle }}</p>
+                        </div>
+                    </div>
+                } @empty {
+                    <p hlmP class="opacity-80 text-sm mt-1 mb-1 text-balance text-center w-full">Sin eventos registrados...</p>
+                }
+            </div>
+        }
+
+        @if (cliente()) {
+            <hlm-separator class="my-1" />
+            <button
+                hlmBtn
+                variant="link"
+                type="button"
+                class="text-sm px-1! py-0.5! flex flex-row items-center justify-start gap-1.5! text-destructive/80! hover:text-destructive! decoration-destructive! fade-in h-fit! w-fit!"
+                (click)="openModalEliminar()"
+                [disabled]="procesandoAccion()"
+            >
+                @if (eliminandoCliente()) {
+                    <hlm-spinner />
+                } @else {
+                    <ng-icon name="lucideTrash" />
+                }
+                Eliminar al cliente
+            </button>
+        }
+    </div>
+</section>
+
+@if (showModalEliminarInteraccion()) {
+    <app-modal-eliminacion
+        [item]="interaccionSeleccionado()"
+        titulo="Eliminar el evento:"
+        [descripcion]="
+            `¿Seguro que deseas eliminar el siguiente evento?
+            <p class='mt-2 text-sm'>
+                <b>
+                    ${(interaccionSeleccionado()?.fechaInteraccion | date: 'EEE.' | titlecase)}
+                    ${(interaccionSeleccionado()?.fechaInteraccion | date: 'dd MMM. yyyy')}
+                    a las
+                    ${(interaccionSeleccionado()?.fechaInteraccion | date: 'HH:mm')}
+                </b>
+            </p>
+            <p class='mt-2 text-sm'>
+                ${interaccionSeleccionado()?.nombreTipoInteraccion + (valorContactoRelacionadoFormateado(interaccionSeleccionado()) ? ':' : '')}
+                ${valorContactoRelacionadoFormateado(interaccionSeleccionado()) ?? ''}
+            </p>
+            <p class='text-sm mt-1'>
+                ${interaccionSeleccionado()?.detalle}
+            </p>
+            <div class='text-sm mt-2 text-destructive'>
+                ¡Esta acción es irreversible!
+            </div>`
+        "
+        (cerrar)="closeModalEliminarInteraccion()"
+        (eliminar)="eliminarInteraccion($event)"
+    >
+    </app-modal-eliminacion>
+}
+
+@if (showModalEliminarContacto()) {
+    <app-modal-eliminacion
+        [item]="contactoSeleccionado()"
+        titulo="Eliminar la información de contacto:"
+        [descripcion]="
+            `¿Seguro que deseas eliminar el contacto?
+            <p class='break-all'><b>${valorContactoFormateado(contactoSeleccionado()!)}</b></p>
+            <div class='text-sm mt-1 text-destructive'>
+                ¡Esta acción es irreversible!
+            </div>`
+        "
+        (cerrar)="closeModalEliminarContacto()"
+        (eliminar)="eliminarContacto($event)"
+    >
+    </app-modal-eliminacion>
+}
+
+@if (showModalEliminar() && cliente()) {
+    <app-modal-eliminacion
+        [item]="cliente()!"
+        titulo="Eliminar la información del cliente:"
+        [descripcion]="
+            `¿Seguro que deseas eliminar la información de <b>${cliente()?.nombre}</b>?
+            <div class='text-sm mt-3 text-destructive font-semibold'>¡Esta acción es irreversible!</div>
+            <div class='text-sm mt-1 text-destructive'>
+                Al eliminar la información de un cliente, se perderán sus datos <br/>
+                de contacto, el historial de actividades y tareas asociadas.
+            </div>`
+        "
+        [textoVerificacion]="cliente()?.nombre"
+        (cerrar)="closeModalEliminar()"
+        (eliminar)="eliminarCliente($event)"
+    >
+    </app-modal-eliminacion>
+}
+
+@if (showModalCrearInteraccion() && idCliente()) {
+    <app-modal-interaccion
+        [idCliente]="Number(idCliente())"
+        (notificarCambio)="cambioInteraccion($event)"
+        (cerrar)="closeModalCrearInteraccion()"
+    ></app-modal-interaccion>
+}
+
+@if (showModalEditarInteraccion() && idCliente()) {
+    <app-modal-interaccion
+        [idCliente]="Number(idCliente())"
+        [interaccion]="interaccionSeleccionado()"
+        (notificarCambio)="cambioInteraccion($event)"
+        (cerrar)="closeModalEditarInteraccion()"
+    ></app-modal-interaccion>
+}

@@ -58,6 +58,7 @@ import { PresentacionPiloto } from './features/piloto/presentacion-piloto/presen
 import { ConsultaClientes } from './features/clientes/consulta-clientes/consulta-clientes';
 import { MantenedorTipoInteraccion } from './features/mantenedores/mantenedor-tipo-interaccion/mantenedor-tipo-interaccion';
 import { MantenedorTipoContacto } from './features/mantenedores/mantenedor-tipo-contacto/mantenedor-tipo-contacto';
+import { DetalleCliente } from './features/clientes/detalle-cliente/detalle-cliente';
 
 export const routes: Routes = [
     { path: '', component: Inicio },
@@ -209,6 +210,18 @@ export const routes: Routes = [
         title: 'Mis Clientes',
         path: 'mis-clientes',
         component: ConsultaClientes,
+        canActivate: [chainActivateGuards(sesionIniciada)],
+    },
+    {
+        title: 'Nuevo Cliente',
+        path: 'cliente',
+        component: DetalleCliente,
+        canActivate: [chainActivateGuards(sesionIniciada)],
+    },
+    {
+        title: 'Información Cliente',
+        path: 'cliente/:idCliente',
+        component: DetalleCliente,
         canActivate: [chainActivateGuards(sesionIniciada)],
     },
     {
