@@ -3,4 +3,5 @@ export interface SalContacto {
     idTipoContacto: number | null;
     nombreTipoContacto: string | null;
     valor: string;
+    principal: boolean;
 }
